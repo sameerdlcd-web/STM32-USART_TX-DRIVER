@@ -6,33 +6,11 @@ A bare-metal STM32F4 project demonstrating UART transmission using direct periph
 
 This project configures **USART2** to transmit data through **PA2 (USART2_TX, AF7)**. It continuously sends the character `Y`.
 
-### Configuration
 
-| Parameter | Setting |
-|---|---|
-| MCU family | STM32F4 |
-| USART peripheral | USART2 |
-| TX GPIO | PA2 |
-| Alternate function | AF7 |
-| Peripheral bus | APB1 |
-| APB1 clock assumed by code | 42 MHz |
-| Baud rate | 115200 |
-| Frame format | 8 data bits, no parity, 1 stop bit (8-N-1) |
-| Oversampling | 16 |
-| Driver style | Bare-metal / register-level |
-| HAL dependency | None |
 
 > **Clock assumption:** The source sets `USART2->BRR = 138U`, which corresponds to 42 MHz PCLK1 and 115200 baud with oversampling by 16. Ensure your clock-tree configuration actually supplies 42 MHz to APB1. Recalculate BRR if the clock changes.
 
-## Repository Structure
 
-```text
-STM32-USART_TX-DRIVER/
-├── Core/
-│   └── Src/
-│       └── main.c
-└── README.md
-```
 
 ## How It Works
 
@@ -60,8 +38,6 @@ USARTDIV = 42,000,000 / (16 × 115,200)
 USART_BRR = 0x008A = 138
 ```
 
-The result is specific to the stated peripheral clock and baud rate.
-
 ## Hardware / Testing
 
 - Use an STM32F4 board that exposes PA2.
@@ -73,18 +49,4 @@ The result is specific to the stated peripheral clock and baud rate.
 The terminal should repeatedly display:
 
 ```text
-YYYYYYYYYYYY...
-```
-
-## Important Notes
-
-- The code is device-family-specific and uses STM32F4 register definitions from `stm32f4xx.h`.
-- The APB1 clock assumption must match your actual clock configuration.
-- The delay loop is only a simple demonstration delay; its duration depends on the core clock and compiler settings.
-- This is a USART serial communication project, not an Ethernet implementation.
-- For a different STM32 family or pin mapping, verify the device datasheet and reference manual before reusing the register settings.
-
-## References
-
-- STM32F4 device datasheet – alternate-function mapping.
-- STM32F4 reference manual – RCC, GPIO, and USART chapters.
+```chapters.
